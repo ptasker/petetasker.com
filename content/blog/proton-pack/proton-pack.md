@@ -19,19 +19,32 @@ mark things only you know. The title and permalink are placeholders.
 Angle: how I solve problems, and how I actually use AI to do it.
 -->
 
-## The hook
-
 <!-- TODO: video of power-up, firing, overheat and vent goes here, above everything. -->
 
-I built a proton pack. It lights up, it hums, it fires, and if you hold the trigger for eight seconds it overheats and vents with a hiss of steam. There's a wand with a 28-segment bargraph, four film-accurate sound themes, and a web page on my phone to control the whole thing.
 
-<!-- TODO: one or two sentences on why. Halloween? A long-standing itch? -->
+You can probably tell from the look of my site and the [game I have in the footer](https://petetasker.com/#ghost-patrol), that I'm a big fan of Ghostbusters. The movie, the cartoon (the Real Ghostbusters), all of it. 
 
-It runs on two ESP32 microcontrollers and about 7,400 lines of C++, and most of that code was written with an AI assistant that had never seen the hardware and never would.
+This past August I decided it was time to use my new 3d printer to make something 10-year-old Peter wanted - a legit, fully functioning proton pack.
+
+<img of finished pack>
+
+The pack was a great success, it lights up, it hums, it fires, and makes a lot of noise. There's a wand with a 28-segment bargraph, four film-accurate sound themes, and a web page on my phone to control the whole thing.
+
+Why did I build it? Partly for Halloween, partly for the challenge. And partly because I wanted to see if it was possible. I knew hardware wise I could probably get a hold of the pieces I needed, but the software side was unknown.
+
+I use AI coding tools every day at work, so I decided to put them to work on writing the code to make the pack work.
+
+The pack runs on two ESP32 microcontrollers and about 7,400 lines of C++, and most (all) of that code was written with an AI assistant that had never seen the hardware. I used GitHub Copilot as I work at GitHub and it's the tool I know best. I mostly used Opus 5.5 and it worked well for generating the initial code.
 
 That last part is what this post is really about. The build was fun, but the interesting bit was the debugging: a pack that rebooted every time I fired it, audio that ticked for no obvious reason, a display that swore it was working and stayed dark. Here's how each of those got solved, where AI helped, and where it didn't.
 
-## What I set out to build, and the constraint I picked
+## The build plan
+
+I initially set off to get AI to write the code from scratch. I should also say that I built a pack last year for my son, using ESP32s as well, but it was much more basic, and made of cardboard and spray paint. It looks great and sounds great, but it was a real pain to get working. I half wrote the C++ code and AI of a year ago wrote the rest. It barely worked, but it taught me a lot and how to solder.
+
+<image of v1>
+
+This year is v2, with proper electronics, 3d printed parts and full AI-written code.
 
 If you want a screen-accurate proton pack, the reference is [GPStar](https://github.com/GPStarTechnologies/GPStar-Core-Source). Their kit is excellent, and their firmware is open source. It also assumes their own controller boards and a separate audio board to play the sounds.
 
@@ -40,10 +53,29 @@ I wanted the same behaviour on cheap, generic parts: a plain ESP32 dev board in 
 That one decision caused most of the problems in this post.
 
 <!-- TODO: would you make it again? -->
+Would I make it again? I'm not sure. It was a lot of work and pain. It's always more work than you initial believe it will be. I'm happy with the result and the knowledge I have, but there's a reason these things are $300+ CAD.
 
-The starting point was [GBPack32](https://github.com/swbradshaw/GBPack32), and the first commit on September 11 was a single red light chasing around a ring. Six weeks later there were three firmware builds: the main pack, the wand, and a second, simpler pack.
+The first commit on September 11 was a single red light chasing around a ring. Six weeks later there were three firmware builds: the main pack, the wand, and a second, simpler pack.
 
-<!-- TODO: shell, speaker, battery, rough cost. A parts photo would sit well here. -->
+The second pack my daughter asked me to make for her. It's modelled on the Ghostbusters Afterlife pack that Phoebe wears in that movie. It's 80% size, so it worked fit her. It's also much simpler in design, only one esp32 and fewer lights and switches.
+
+Main components are:
+- ESP32 boards
+- SD card
+- Speakers
+- 3D printed shell
+- 3D printed wands
+- Wire
+- other boards (audio, screen controller board, amp etc.)
+- Paint if you're not using colored filament
+- Glue for assembly
+- Battery and charger
+- Screws for assembly
+- Alice frame and straps
+
+This can easily add up to $4-500 CAD per pack. You'll also need a soldering iron and solder, and basic tools for assembly. I had this, but if you don't this would add to the cost.
+
+<photos of parts>
 
 Here's what's inside the pack:
 
@@ -52,6 +84,15 @@ Here's what's inside the pack:
 And the wand:
 
 ![Wand wiring](./wiring-wand.svg)
+
+
+The first step, as with all custom electronics project, is soldering. I soldered the wires to the boards and made sure all connections were solid. Most of the boards I used came with header _NOT_ pre-soldered, so I had to do that first. Then all the LEDs. Each WS2812B individual neopixel has 6 tiny solder pads, and all of those have to be soldering to an individual wire.
+
+<image of neopixel>
+
+The wiring took a while. 
+
+Full info on the wiring [can be seen in the repo docs](https://github.com/ptasker/proton-pack-2026/blob/main/docs/hardware.md).
 
 ## How I worked with AI
 
