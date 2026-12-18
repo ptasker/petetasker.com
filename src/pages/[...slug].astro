@@ -44,7 +44,8 @@ const allTags = [...new Set([...categories, ...tags])].filter(Boolean);
 // SEO data
 const postUrl = new URL(Astro.url.pathname, siteUrl).href;
 const postDescription = post.frontmatter.excerpt || post.frontmatter.description || rawContent.substring(0, 155);
-const postImage = post.frontmatter.thumbnail ? new URL(post.frontmatter.thumbnail, siteUrl).href : `${siteUrl}/assets/og-image.png`;
+const { headerImage, headerImageAlt, thumbnail, thumbnailAlt } = post.frontmatter;
+const postImage = new URL(thumbnail || headerImage || '/assets/og-image.png', siteUrl).href;
 const isoDate = new Date(post.frontmatter.date).toISOString();
 
 // JSON-LD structured data
@@ -79,6 +80,7 @@ const structuredData = {
   type="article"
   publishedDate={isoDate}
   image={postImage}
+  imageAlt={thumbnail ? thumbnailAlt : headerImageAlt}
 >
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <article class="max-w-4xl mx-auto">
@@ -135,6 +137,9 @@ const structuredData = {
           </div>
         )}
       </div>
+      {headerImage && (
+        <img src={headerImage} alt={headerImageAlt || ''} class="mt-6 w-full h-auto rounded-lg" />
+      )}
     </header>
 
     <div class="prose prose-lg prose-slate dark:prose-invert max-w-none

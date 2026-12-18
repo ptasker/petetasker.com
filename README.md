@@ -1,5 +1,18 @@
 petetasker.com Astro site
 
+## Blog images
+
+Save images in `public/assets/` and reference them from post frontmatter without the `public` prefix:
+
+```yaml
+headerImage: /assets/dns-talk/architecture.png
+headerImageAlt: 'The PowerDNS writer and three sites start with the same database version.'
+thumbnail: /assets/dns-talk/social.png
+thumbnailAlt: 'How DNS Zones Get Around the World by Peter Tasker.'
+```
+
+All fields are optional. `headerImage` appears below the post metadata. Social cards and structured data use `thumbnail` (ideally 1200 x 630), then `headerImage`, then the site default.
+
 Each level starts with a ghost wave and ends with a randomly selected boss encounter, including Garaka. Defeat the boss to advance to the next level. Boss selection is independent each level, so repeats are possible; pausing or retrying an escaped boss keeps the same selection.
 
 ## Boss Testing
